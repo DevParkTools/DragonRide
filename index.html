@@ -49,6 +49,8 @@ canvas#gl{position:absolute;left:0;top:0;display:block;touch-action:none}
 body:not(.touch) #pad,body:not(.touch) #acts{display:none}
 #cap{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(30px,9.5vmin,70px);font-weight:900;-webkit-text-stroke:6px #2a1148;paint-order:stroke fill;opacity:0;transition:opacity .25s}
 #cap.show{opacity:1;animation:pop .35s ease-out}
+#hook{align-self:center;padding:8px 16px;border-radius:99px;background:linear-gradient(90deg,#ff4f81,#ff9a3c);font-weight:900;font-size:clamp(15px,4.4vmin,22px);box-shadow:0 0 22px #ff5a8acc;animation:float 1.6s ease-in-out infinite}
+#rtype{font-weight:900;font-size:clamp(20px,6vmin,32px);color:#ffe27a;text-align:center}
 #hint{position:absolute;left:50%;top:36%;transform:translateX(-50%);display:flex;gap:10px;white-space:nowrap}
 #hint div{background:#1a0d3399;border-radius:16px;padding:8px 12px;text-align:center;font-size:12px;font-weight:700}
 #hint b{display:block;font-size:26px}
@@ -147,6 +149,7 @@ body.cap #fx,body.cap #bar-t,body.cap #bar-b,body.cap #banner,body.cap #confetti
 <div id="rival" class="hidden"></div>
 <div class="sub">DRAGON FLIGHT</div>
 <h1>드래곤<br>비행</h1>
+<div id="hook">🕘 나의 출근 유형은? 👀</div>
 <button class="btn main" id="bstart">▶ 날아오르기</button>
 <div class="row"><button class="btn" id="bauto">🎬 자동 비행</button><button class="btn" id="bshots">📸 8장 저장</button></div>
 <div class="row"><button class="btn" id="btcap">📷 촬영 모드</button><button class="btn" id="btset">⚙️ 설정</button></div>
@@ -171,7 +174,7 @@ body.cap #fx,body.cap #bar-t,body.cap #bar-b,body.cap #banner,body.cap #confetti
 <div class="screen dim hidden" id="result"><div class="box">
 <img id="card" alt="점수 카드">
 <div class="side">
-<h2 id="rsum"></h2>
+<div id="rtype"></div><h2 id="rsum"></h2>
 <div class="lvbar"><i id="rxp"></i><span id="rlv"></span></div>
 <button class="btn chest hidden" id="bchest"></button>
 <button class="btn main hidden" id="bnext">▶ 다음 스테이지</button>
@@ -953,7 +956,7 @@ else{const kx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0)+i
 G.tx=clamp(G.tx,-bx,bx);G.ty=clamp(G.ty,-by,by);
 const px=G.x,py=G.y,k=1-Math.exp(-dt*9);G.x=lerp(G.x,G.tx,k);G.y=lerp(G.y,G.ty,k);
 if(dt>0){G.vx=lerp(G.vx,(G.x-px)/dt,.25);G.vy=lerp(G.vy,(G.y-py)/dt,.25)}
-G.firing=G.auto||input.fireBtn||input.touchFire||input.mouseFire||!!keys.Space||G.fever>0;
+G.firing=G.auto||G.t<1.6||input.fireBtn||input.touchFire||input.mouseFire||!!keys.Space||G.fever>0;
 const target=(38+Math.min(18,G.t*.22))*(G.fever>0?1.75:G.boost>0?1.5:1);G.speed=lerp(G.speed,target,1-Math.exp(-dt*5));
 G.blur=lerp(G.blur,G.fever>0?.8:G.boost>0?1:0,.12);
 world(dt);addScoreTick(dt);stageFlow(dt);stat('dist',G.speed*dt);
@@ -1024,6 +1027,9 @@ fovNow=lerp(fovNow,fov,1-Math.exp(-rdt*6));
 if(Math.abs(camera.fov-fovNow)>.05){camera.fov=fovNow;camera.updateProjectionMatrix()}
 sky.position.copy(camera.position)}
 
+const CAPS_M=[[0,1.4,'용 타고 출근'],[5,6.6,'⏰ 지각 위기!'],[16,17.6,'☕ 커피는 도착해서'],[30,31.6,'🏢 회사가 보인다']];
+const CAPS_A=[[0,1.6,'용 타고 출근'],[3.4,5.2,'지각? 날면 돼'],[7.6,9.4,'다 부수고 출근 💥'],[12,14.2,'너라면 몇 점? 👀']];
+function commuteType(){return G.t<20?'🛌 5분만 더 출근러':G.hurts===0&&G.t>=40?'😎 무사고 칼출근러':G.maxCombo>=30?'🔥 폭주 출근러':G.crys>=40?'💥 다 부수고 출근러':G.coins>=30?'🪙 월급 알뜰 출근러':'☕ 커피부터 출근러'}
 const hudCache={score:-1,hearts:-1,combo:-1,gauge:-1,t:0};
 function hud(){
 if(hudCache.score!==G.score&&G.wt-hudCache.t>.08){hudCache.t=G.wt;hudCache.score=G.score;$('score').textContent=G.score}
@@ -1035,7 +1041,7 @@ const bf=(G.magnet>0?1:0)+(G.triple>0?2:0)+(G.giant>0?4:0)+(G.double>0?8:0);if(h
 const c=G.combo>1?G.combo:0;if(hudCache.combo!==c){hudCache.combo=c;$('combo').textContent=c?'x'+c+' 콤보':''}
 const g=Math.round(clamp(G.gauge,0,1)*100);if(hudCache.gauge!==g){hudCache.gauge=g;$('fill').style.transform='scaleX('+g/100+')'}
 const cool=G.dash>0;if(hudCache.cool!==cool){hudCache.cool=cool;$('bdash').classList.toggle('cool',cool)}
-const cap=G.t<(G.auto?1.6:1.4);if(hudCache.cap!==cap){hudCache.cap=cap;$('cap').classList.toggle('show',cap)}
+const caps=G.auto?CAPS_A:CAPS_M;let cap=-1;for(let i=0;i<caps.length;i++)if(G.t>=caps[i][0]&&G.t<caps[i][1]){cap=i;break}if(hudCache.cap!==cap){hudCache.cap=cap;const e=$('cap');if(cap>=0)e.textContent=caps[cap][2];e.classList.toggle('show',cap>=0)}
 const hint=!G.auto&&G.t<4.5;if(hudCache.hint!==hint){hudCache.hint=hint;$('hint').classList.toggle('hidden',!hint)}}
 
 const SCREENS=['title','slots','menu','pick','chest','pause','settings','result','gallery'];
@@ -1048,7 +1054,7 @@ function goTitle(){setPet(-1);G.state='title';G.auto=false;G.mode='story';G.stag
 function start(auto){
 audioInit();G.auto=!!auto;$('confetti').textContent='';if(auto){G.mode='story';G.stage=0;G.mod='';applyLook(0,0)}else applyLook(prof.dragon,prof.hat);reset();G.state='play';hudCache.cap=hudCache.hint=null;show(null);
 if(auto){G.gauge=.5;cluster(0,0,-24,6);cluster(.45,.25,-44,5);cluster(-.45,-.1,-60,5);spawnRing(0,0,-80);G.next=50;burst(0,.5,-17,1,50,20);burst(-3,2,-24,0,30,16);burst(3,-1,-26,3,30,16);G.flash=.3}
-else{spawnRing(0,0,-45);cluster(0,0,-62,5);spawnRing(.4,.2,-95);G.next=45}
+else{spawnRing(0,0,-45);cluster(0,0,-62,5);spawnRing(.4,.2,-95);G.next=45;cluster(0,0,-24,5);burst(-3.5,2.5,-22,0,28,16);burst(3.5,.5,-24,3,28,16);G.flash=.3}
 tone(440,880,.3,.2)}
 function pause(){if(G.state!=='play')return;G.state='pause';releaseInput();show('pause');$('hud').classList.remove('hidden');music()}
 function resume(){if(G.state!=='pause')return;G.state='play';show(null)}
@@ -1067,12 +1073,14 @@ let gr=x.createLinearGradient(0,0,0,1350);gr.addColorStop(0,'rgba(20,6,45,.75)')
 x.textAlign='center';x.fillStyle='#fff';const F='px Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif';
 x.font='900 76'+F;x.fillText('🐉 드래곤 비행',540,130);
 x.font='700 40'+F;x.fillText(record?'👑 새 기록!':MODES[G.mode]+(G.mode==='story'?' · '+STAGES[G.stage].n:''),540,205);
+const type=commuteType();x.font='900 58'+F;x.fillStyle='#ffe27a';x.lineWidth=10;x.strokeStyle='#2a1148';x.strokeText(type,540,295);x.fillText(type,540,295);
 x.font='900 190'+F;x.fillStyle='#ffe27a';x.fillText(String(G.score),540,1040);
 x.font='800 46'+F;x.fillStyle='#fff';x.fillText('💎 '+G.crys+'   ⏱ '+Math.floor(G.t)+'초',540,1125);
 x.fillStyle='#ff4f81';x.beginPath();if(x.roundRect)x.roundRect(90,1180,900,110,55);else x.rect(90,1180,900,110);x.fill();
-x.fillStyle='#fff';x.font='900 44'+F;x.fillText('@친구 태그하고 점수 대결 👀',540,1250);
+x.fillStyle='#fff';x.font='900 44'+F;x.fillText('@친구야 넌 무슨 출근 유형? 👀',540,1250);
 cardURL=c.toDataURL('image/png');$('card').src=cardURL;cardBlob=dataBlob(cardURL);
-tagText='드래곤 비행 '+G.score+'점! @친구 너는 몇 점까지 날 수 있어? 🐉\n'+location.origin+location.pathname+'?c='+G.score;
+$('rtype').textContent=type;
+tagText='나는 '+type+'! '+G.score+'점 🐉 @친구 너는 무슨 출근 유형이야?\n'+location.origin+location.pathname+'?c='+G.score;
 $('btag').textContent='👥 태그 문구';
 G.state='result';
 $('rsum').textContent=(G.mode==='story'?(G.win?'⭐'.repeat(G.lastStars)+'☆'.repeat(3-G.lastStars):'다시 도전!'):G.win?'🎉 성공':'')+'  🪙 +'+Math.floor(G.coins);
