@@ -1134,7 +1134,7 @@ const SHOTS=[
 {pal:0,cam:[0,2.6,10.5,0,.4,-12,62],x:0,y:0,set(){spawnRing(0,0,-9);spawnRing(.12,.1,-24);spawnRing(.24,.18,-40);spawnRing(.3,.2,-58)},steps:8,speed:30},
 {pal:6,cam:[11,3.5,5,0,.3,-5,62],x:0,y:0,fire:true,set(){for(let i=0;i<5;i++)spawnCrystal((i-2)*.13,Math.sin(i*2)*.25,-19-i*3,i&3,false)},steps:30,speed:6},
 {pal:8,cam:[-5,3.5,10,0,0,-6,64],x:0,y:0,fire:true,fever:true,set(){for(let i=0;i<6;i++)spawnCrystal(Math.cos(i)*.6,Math.sin(i)*.6,-30-i*4,i&3,false)},steps:36,speed:40},
-{pal:2,cam:[0,3,11,0,0,-16,64],x:-2,y:-1,set(){},steps:14,speed:4,after(){burst(1,1,-15,1,90,26);burst(-2,3,-18,0,50,22);burst(4,0,-17,3,50,22);burst(0,-1,-16,2,40,18)},post:7},
+{pal:2,cam:[0,3,11,0,0,-16,64],x:-2,y:-1,set(){},steps:14,speed:4,after(){burst(5,1,-18,1,45,22);burst(-6,3,-20,0,35,20);burst(6,-1,-19,3,30,18);burst(-4,-2,-18,2,25,16)},post:12},
 {pal:1,cam:[2,3,12,0,0,-10,62],x:2.5,y:1,roll:-.55,set(){spawnRock(-.45,-.2,-12);spawnRock(.7,.6,-30);spawnRock(-.6,.5,-44);spawnRing(.1,0,-26)},steps:12,speed:20},
 {pal:11,cam:[-3.6,.4,-6.5,0,.6,0,56],x:0,y:0,set(){},steps:30,speed:36,boost:true},
 {pal:4,cam:[0,13,7,0,-2,-6,58],x:0,y:0,set(){spawnRing(0,0,-18);for(let i=0;i<4;i++)spawnCrystal(i%2?.5:-.5,-.1,-10-i*6,i,false)},steps:20,speed:12},
@@ -1149,7 +1149,7 @@ const keepOpt={bloom:opt.bloom,flash:opt.flash},keepTier=tier,keepMute=opt.sound
 opt.bloom=true;opt.flash=false;opt.sound=false;tier=0;noResize=true;
 renderer.setPixelRatio(1);renderer.setSize(1080,1080,false);sizeTargets(1080,1080);setView(1);
 shotFiles=[];const box=$('shots');box.textContent='';
-for(let i=0;i<SHOTS.length;i++){const s=SHOTS[i];reset();setTheme(s.pal);setPet([0,-1,5,-1,6,-1,9,-1][i]);applyLook(LOOKS[i][0],LOOKS[i][1]);G.state='shot';G.x=G.tx=s.x;G.y=G.ty=s.y;G.vx=s.roll?-s.roll*16:0;G.vy=0;G.firing=!!s.fire;G.fever=s.fever?6:0;G.boost=s.boost?1:0;G.blur=s.boost?.5:s.fever?.6:0;G.speed=s.speed;G.flap=i*.9;camOv=s.cam;s.set();if(SHOTX[i]){SHOTX[i]();if(boss.on){boss.x=i===3?0:-2.5;boss.y=2;bossModels[boss.id].g.position.set(boss.x,boss.y,boss.z)}}
+for(let i=0;i<SHOTS.length;i++){const s=SHOTS[i];reset();setTheme(s.pal);setPet([-1,-1,5,-1,6,-1,-1,-1][i]);applyLook(LOOKS[i][0],LOOKS[i][1]);G.state='shot';G.x=G.tx=s.x;G.y=G.ty=s.y;G.vx=s.roll?-s.roll*16:0;G.vy=0;G.firing=!!s.fire;G.fever=s.fever?6:0;G.boost=s.boost?1:0;G.blur=s.boost?.5:s.fever?.6:0;G.speed=s.speed;G.flap=i*.9;camOv=s.cam;s.set();if(SHOTX[i]){SHOTX[i]();if(boss.on){boss.x=i===3?0:-2.5;boss.y=2;bossModels[boss.id].g.position.set(boss.x,boss.y,boss.z)}}
 for(let k=0;k<s.steps;k++)shotStep(1/60);
 if(s.after)s.after();
 for(let k=0;k<(s.post||0);k++)shotStep(1/60);
