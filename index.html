@@ -28,11 +28,11 @@ canvas#gl{position:absolute;left:0;top:0;display:block;touch-action:none}
 #plabel{position:relative;white-space:nowrap}
 #pill{display:flex;gap:10px;font-size:14px;font-weight:900;text-shadow:0 2px 6px #000}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.tile{padding:10px 4px;border-radius:14px;border:1px solid #fff4;background:#2a1548bb;color:#fff;font:700 12px/1.35 inherit;font-family:inherit;cursor:pointer;touch-action:pan-y}
+.tile{padding:10px 4px;border-radius:14px;border:1px solid #fff4;background:#2a1548bb;color:#fff;font:700 12px/1.35 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}
 .tile b{display:block;font-size:28px}
 .tile.sel{border-color:#ffe27a;background:#7a4a20cc}
 .tile.lock{opacity:.5}
-.line{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;background:#2a1548bb;border:1px solid #fff3;color:#fff;font:700 13px/1.35 inherit;font-family:inherit;touch-action:pan-y}
+.line{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;background:#2a1548bb;border:1px solid #fff3;color:#fff;font:700 13px/1.35 inherit;font-family:inherit;touch-action:manipulation}
 .line b{font-size:24px}
 .line span{flex:1}
 .line.got{border-color:#ffe27a;cursor:pointer}
@@ -58,8 +58,8 @@ body:not(.touch) #pad,body:not(.touch) #acts{display:none}
 #toast.show{animation:toast 1s ease-out}
 @keyframes pop{from{scale:1.5}to{scale:1}}
 @keyframes toast{0%{opacity:0;scale:2}15%{opacity:1;scale:1}75%{opacity:1}100%{opacity:0;translate:0 -40px}}
-.screen{position:absolute;inset:0;overflow:auto;pointer-events:auto;touch-action:pan-y;display:flex;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px)}
-.box{margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(440px,100%);text-align:center}
+.screen{position:absolute;inset:0;overflow:hidden;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px)}
+.box{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(440px,100%);text-align:center}
 .dim{background:#12062688;backdrop-filter:blur(4px)}
 h1{font-size:clamp(44px,15vmin,92px);font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff 10%,#ffe08a 45%,#ff6a88 75%,#9a6bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a1148) drop-shadow(0 0 24px #ff8a5ccc);animation:float 2.6s ease-in-out infinite}
 @keyframes float{50%{translate:0 -8px}}
@@ -73,10 +73,10 @@ h2{font-size:26px;font-weight:900}
 .slot .btn{max-width:none;text-align:left}
 .slot small{display:block;opacity:.8;font-size:13px;margin-top:4px}
 .slot .del{width:56px;flex:none;text-align:center}
-#card{width:min(300px,78vw,42vh);border-radius:18px;box-shadow:0 12px 40px #000a}
+#card{width:min(300px,78vw,42vh);aspect-ratio:4/5;border-radius:18px;box-shadow:0 12px 40px #000a}
 #shots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
 #shots a{display:block}
-#shots img{width:100%;display:block;border-radius:8px}
+#shots img{width:100%;aspect-ratio:1;display:block;border-radius:8px}
 @media (orientation:landscape) and (max-height:520px){
 h1{font-size:15vh}
 .box{gap:6px}
@@ -85,7 +85,17 @@ h1{font-size:15vh}
 #card{width:auto;height:min(78vh,360px)}
 #result .side{width:300px}
 #cap{top:24%}
+#menu .box{width:min(760px,100%)}
+#menu .grid{grid-template-columns:repeat(6,1fr)}
+#mbody{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch}
+#mbody>div:not(.grid){width:100%}
+#mbody .line{width:calc(50% - 4px);padding:5px 10px}
+#mbody>.btn{width:calc(50% - 4px)}
+.tile{padding:5px 4px}
+.tile b{font-size:21px}
+#menu h2{font-size:20px}
 }
+.row span{align-self:center;min-width:64px;font-weight:900}
 .side{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 body.cap #hud,body.cap #pad,body.cap #acts,body.cap #cap,body.cap #hint,body.cap #toast,body.cap .screen{display:none!important}
 body.reel #hud,body.reel #pad,body.reel #acts,body.reel #hint{display:none!important}
@@ -123,6 +133,7 @@ body.cap #fx,body.cap #bar-t,body.cap #bar-b,body.cap #banner,body.cap #confetti
 .btn.chest{background:linear-gradient(90deg,#ffb000,#ff6a00);border:0;animation:beat .8s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.06)}}
 .btn:active,.tile:active{transform:scale(.95)}
+.btn:disabled{opacity:.3}
 .tile{animation:flip .3s ease-out backwards}
 #rival{padding:8px 14px;border-radius:14px;background:#c0185acc;font-weight:900}
 @media (orientation:landscape) and (max-height:520px){#cards{flex-direction:row;justify-content:center}.card{flex-direction:column;text-align:center;width:31%}#pick .box{width:100%}#result .side{gap:5px}#result .btn{padding:6px}#chestbox{font-size:30vh}}
@@ -155,7 +166,7 @@ body.cap #fx,body.cap #bar-t,body.cap #bar-b,body.cap #banner,body.cap #confetti
 <div class="row"><button class="btn" id="btcap">📷 촬영 모드</button><button class="btn" id="btset">⚙️ 설정</button></div>
 </div></div>
 <div class="screen dim hidden" id="slots"><div class="box"><h2>💾 비행 기록</h2><div id="slotlist" class="side"></div><button class="btn" data-go="title">← 뒤로</button></div></div>
-<div class="screen dim hidden" id="menu"><div class="box"><h2 id="mtitle"></h2><div id="mbody" class="side"></div><button class="btn" id="mback">← 뒤로</button></div></div>
+<div class="screen dim hidden" id="menu"><div class="box"><h2 id="mtitle"></h2><div id="mbody" class="side"></div><div class="row hidden" id="pager"><button class="btn" id="bprev">◀</button><span id="pnum"></span><button class="btn" id="bnextp">▶</button></div><button class="btn" id="mback">← 뒤로</button></div></div>
 <div class="screen dim hidden" id="pick"><div class="box"><h2>✨ 능력 선택</h2><div id="cards" class="side"></div></div></div>
 <div class="screen dim hidden" id="chest"><div class="box"><div id="chestbox">🎁</div><div id="chestinfo"></div><button class="btn main hidden" id="chestok">받기</button></div></div>
 <div class="screen dim hidden" id="pause"><div class="box"><h2>⏸</h2>
@@ -1204,7 +1215,25 @@ if(s){const d=document.createElement('button');d.className='btn del';d.textConte
 l.appendChild(row)}}
 let menuBack=null;
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
-function openMenu(title,back,build){G.state='menu';menuBack=back;$('mtitle').textContent=title;const b=$('mbody');const top=$('menu').scrollTop,same=b.dataset.t===title.split(' ')[0];b.textContent='';b.dataset.t=title.split(' ')[0];build(b);show('menu');$('menu').scrollTop=same?top:0}
+function fitBox(box){const c=box.parentElement;if(c.classList.contains('hidden'))return;const cs=getComputedStyle(c),w=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),h=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),k=Math.min(1,w/box.offsetWidth,h/box.offsetHeight);box.style.transform=k<1?'scale('+k+')':''}
+const boxes=document.querySelectorAll('.screen>.box');
+const fitter=new ResizeObserver(()=>{for(const b of boxes)fitBox(b)});
+for(const b of boxes){fitter.observe(b);fitter.observe(b.parentElement)}
+let pageI=0;
+function paginate(){const menu=$('menu');if(menu.classList.contains('hidden'))return;const box=menu.firstElementChild,body=$('mbody'),pager=$('pager'),units=[],grids=body.querySelectorAll('.grid');
+for(const c of body.children)if(c.classList.contains('grid'))units.push(...c.children);else units.push(c);
+for(const u of units)u.classList.remove('hidden');for(const g of grids)g.classList.remove('hidden');pager.classList.add('hidden');
+const cs=getComputedStyle(menu),max=(menu.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/.75;
+if(box.offsetHeight<=max){fitBox(box);return}
+pager.classList.remove('hidden');for(const u of units)u.classList.add('hidden');for(const g of grids)g.classList.add('hidden');
+const show1=(u,v)=>{u.classList.toggle('hidden',!v);const g=u.parentElement;if(g!==body)g.classList.toggle('hidden',!g.querySelector(':scope>:not(.hidden)'))};
+const starts=[0];let from=0;
+for(let i=0;i<units.length;i++){show1(units[i],true);if(i>from&&box.offsetHeight>max){for(let j=from;j<=i;j++)show1(units[j],false);from=i;starts.push(i);show1(units[i],true)}}
+for(let j=from;j<units.length;j++)show1(units[j],false);
+pageI=clamp(pageI,0,starts.length-1);const end=pageI+1<starts.length?starts[pageI+1]:units.length;
+for(let j=starts[pageI];j<end;j++)show1(units[j],true);
+$('pnum').textContent=(pageI+1)+' / '+starts.length;$('bprev').disabled=pageI===0;$('bnextp').disabled=pageI===starts.length-1;fitBox(box)}
+function openMenu(title,back,build){G.state='menu';menuBack=back;$('mtitle').textContent=title;const b=$('mbody'),key=title.split(' ')[0];if(b.dataset.t!==key)pageI=0;b.textContent='';b.dataset.t=key;build(b);show('menu');paginate()}
 function tile(grid,icon,text,cls,fn){const t=el('button','tile '+(cls||''));t.appendChild(el('b','',icon));t.appendChild(document.createTextNode(text));t.onclick=fn;grid.appendChild(t)}
 function line(box,icon,text,right,cls,fn){const t=el('button','line '+(cls||''));t.appendChild(el('b','',icon));t.appendChild(el('span','',text));t.appendChild(document.createTextNode(right));if(fn)t.onclick=fn;box.appendChild(t)}
 function openSlots(){G.state='slots';renderSlots();show('slots')}
@@ -1241,6 +1270,7 @@ for(const b of document.querySelectorAll('[data-opt]'))b.onclick=()=>{const k=b.
 function openSettings(back){settingsBack=back;renderOpts();show('settings')}
 for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{abandon();goTitle()};
 for(const b of document.querySelectorAll('button'))b.addEventListener('pointerup',()=>b.blur());
+$('bprev').onclick=()=>{pageI--;paginate()};$('bnextp').onclick=()=>{pageI++;paginate()};
 $('bstart').onclick=()=>{audioInit();openSlots()};
 $('mback').onclick=()=>{const f=menuBack;if(f===openSlots)applyLook(0,0);if(f)f()};
 $('bhub').onclick=openHub;
@@ -1264,6 +1294,7 @@ $('bzip').onclick=()=>download(zip(shotFiles),'dragon-flight-posts.zip');
 $('exit').onclick=goTitle;
 
 addEventListener('resize',resize);
+addEventListener('resize',paginate);
 addEventListener('orientationchange',()=>setTimeout(resize,250));
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 
