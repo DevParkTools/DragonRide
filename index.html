@@ -344,7 +344,7 @@ d.tie.rotation.z=Math.sin(t*14)*.35}
 const dragon=makeDragon();
 scene.add(dragon.g);
 const ghosts=[];
-for(let i=0;i<4;i++){const d=makeDragon(basicAdd([0xffb04a,0xff5e9a,0x9a7bff,0x55d8ff][i],.06-i*.011));d.g.visible=false;scene.add(d.g);ghosts.push(d)}
+for(let i=0;i<4;i++){const d=makeDragon(basicAdd([0xffb04a,0xff5e9a,0x9a7bff,0x55d8ff][i],.022-i*.004));d.g.visible=false;scene.add(d.g);ghosts.push(d)}
 const HN=64,hist=new Float32Array(HN*5);let hi=0;
 
 const RN=28;
@@ -371,7 +371,7 @@ S.setScalar(sz);M4.compose(P,Q,S);M4.toArray(mesh.instanceMatrix.array,i*16)}
 mesh.count=count;mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true}}}
 const glowMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
 vertexShader:'varying vec2 u;varying vec3 c;void main(){u=uv;c=instanceColor;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}',
-fragmentShader:'varying vec2 u;varying vec3 c;void main(){float d=length(u-.5)*2.;float a=max(0.,1.-d);gl_FragColor=vec4(c*(a*a*.55+pow(a,6.)*.5),1.);}'});
+fragmentShader:'varying vec2 u;varying vec3 c;void main(){float d=length(u-.5)*2.;float a=max(0.,1.-d);gl_FragColor=vec4(c*(a*a*.3+pow(a,6.)*.25),1.);}'});
 const glow=makePool(1500,new THREE.PlaneGeometry(1,1),glowMat,true);
 const shards=makePool(360,new THREE.OctahedronGeometry(.5,0),new THREE.MeshBasicMaterial({fog:false}),false);
 
@@ -380,7 +380,7 @@ const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.he
 const glowTex=new THREE.CanvasTexture(glowCanvas);
 const HUES=[[.3,.95,1],[1,.4,.85],[.65,.5,1],[1,.8,.3]];
 const crysMats=HUES.map(h=>rimmed(new THREE.MeshPhongMaterial({color:new THREE.Color(h[0],h[1],h[2]),emissive:new THREE.Color(h[0]*.45,h[1]*.45,h[2]*.45),vertexColors:true,shininess:160,specular:0xffffff}),1.1));
-const haloMats=HUES.map(h=>new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(h[0],h[1],h[2]),transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false}));
+const haloMats=HUES.map(h=>new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(h[0],h[1],h[2]),transparent:true,opacity:.18,blending:THREE.AdditiveBlending,depthWrite:false}));
 const octa=G3.gem;
 const crystals=[];
 for(let i=0;i<40;i++){const g=new THREE.Group(),parts=[];for(let k=0;k<3;k++){const m=new THREE.Mesh(octa,crysMats[0]);if(k){m.scale.set(.32,.75,.32);m.position.set(k===1?-.6:.6,-.35,0);m.rotation.z=k===1?.6:-.6}else m.scale.set(.6,1.25,.6);g.add(m);parts.push(m)}const halo=new THREE.Sprite(haloMats[0]);halo.scale.setScalar(4);g.add(halo);g.visible=false;scene.add(g);crystals.push({on:false,g,parts,halo,nx:0,ny:0,z:0,hp:1,max:1,hue:0,boss:false,size:1,hit:0})}
@@ -454,7 +454,7 @@ blurM.uniforms.t.value=rtA.texture;blurM.uniforms.d.value.set(1/rtA.width,0);pas
 blurM.uniforms.t.value=rtB.texture;blurM.uniforms.d.value.set(0,1/rtA.height);pass(blurM,rtA);
 if(tier<2){blurM.uniforms.t.value=rtA.texture;blurM.uniforms.d.value.set(2/rtA.width,0);pass(blurM,rtC);
 blurM.uniforms.t.value=rtC.texture;blurM.uniforms.d.value.set(0,2/rtC.height);pass(blurM,rtD)}}
-const u=compM.uniforms;u.t.value=rtMain.texture;u.a.value=rtA.texture;u.b.value=tier<2?rtD.texture:rtA.texture;u.bloom.value=opt.bloom?(G.fever>0||G.intro>0||G.deathFx>0||G.clearT>0?.55:.85):0;u.flash.value=opt.flash?G.flash:0;u.blur.value=G.boost>0||G.fever>0?Math.min(1,G.blur):0;
+const u=compM.uniforms;u.t.value=rtMain.texture;u.a.value=rtA.texture;u.b.value=tier<2?rtD.texture:rtA.texture;u.bloom.value=opt.bloom?(G.fever>0||G.intro>0||G.deathFx>0||G.clearT>0?.22:.34):0;u.flash.value=opt.flash?G.flash*.22:0;u.blur.value=G.boost>0||G.fever>0?Math.min(1,G.blur)*.35:0;
 pass(compM,null)}
 
 let tier=0,W=1,H=1,portrait=false,capMode=0,camBase=11,fovBase=60,bx=9,by=4.6,noResize=false;
@@ -800,9 +800,9 @@ slGeo.setAttribute('position',new THREE.BufferAttribute(slPos,3).setUsage(THREE.
 const slMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
 const speedLines=new THREE.LineSegments(slGeo,slMat);speedLines.frustumCulled=false;scene.add(speedLines);
 function fxUpdate(dt){
-for(let i=0;i<WAVES.length;i++){const w=WAVES[i];if(!w.m.visible)continue;w.t+=dt;const k=w.t/w.dur;if(k>=1){w.m.visible=false;continue}w.m.scale.setScalar(.2+w.size*(1-(1-k)*(1-k)));w.m.material.opacity=(1-k)*.42}
+for(let i=0;i<WAVES.length;i++){const w=WAVES[i];if(!w.m.visible)continue;w.t+=dt;const k=w.t/w.dur;if(k>=1){w.m.visible=false;continue}w.m.scale.setScalar(.2+w.size*(1-(1-k)*(1-k)));w.m.material.opacity=(1-k)*.18}
 for(let i=0;i<pops.length;i++){const p=pops[i];if(!p.s.visible)continue;p.t+=dt;if(p.t>.9){p.s.visible=false;continue}const e=p.t<.18?p.t/.18*1.35:p.t<.3?1.35-(p.t-.18)*2.9:1;p.s.position.y=p.y+p.t*2.2;p.s.scale.set(3.6*p.k*e,.9*p.k*e,1)}
-const fast=G.state==='play'&&(G.boost>0||G.fever>0||G.intro>0);slMat.opacity=lerp(slMat.opacity,fast?.32:0,.1);speedLines.visible=slMat.opacity>.02;
+const fast=G.state==='play'&&(G.boost>0||G.fever>0||G.intro>0);slMat.opacity=lerp(slMat.opacity,fast?.08:0,.1);speedLines.visible=slMat.opacity>.02;
 if(speedLines.visible){for(let i=0;i<SL;i++){const o=i*6,dz=G.speed*dt*2.4;slPos[o+2]+=dz;slPos[o+5]+=dz;if(slPos[o+5]>8){slPos[o+2]-=68;slPos[o+5]-=68}}slGeo.attributes.position.needsUpdate=true}
 if(G.fireworks>0){G.fireworks-=dt;G.fwT-=dt;if(G.fwT<=0){G.fwT=.16;const x=rand(-12,12),y=rand(1,10),z=rand(-32,-16),h=(Math.random()*4)|0;burst(x,y,z,h,24,18);wave(x,y,z,0xffffff,5,.5);tone(rand(400,900),rand(1200,2400),.2,.08)}}
 if(G.deathFx>0){G.deathFx-=dt;G.dfT-=dt;if(G.dfT<=0){G.dfT=.11;const x=G.bx+rand(-5,5),y=G.by+rand(-4,4),z=G.bz+rand(-3,3);burst(x,y,z,(Math.random()*4)|0,26,24);wave(x,y,z,0xffd060,6,.45);G.shake=Math.max(G.shake,.6);boom(.5,.35,2400)}}}
@@ -1035,7 +1035,7 @@ if(G.auto&&G.state==='play'){const p=(G.t%14);if(p>9.5&&p<12.5){ox=Math.sin((p-9
 let lx=camX*.9,ly=camY+(title?(portrait?7.2:7):.6),lz=title?-6:-13;
 if(G.intro>0&&G.state==='play'){const e=Math.min(1,Math.min(G.intro,1.7-G.intro)*3);lx=lerp(lx,boss.x,e);ly=lerp(ly,boss.y,e);lz=lerp(lz,boss.z,e);fov-=e*16}
 if(title){ox=Math.sin(G.wt*.25)*4;oy=3.4;z=camBase*.95}
-const s=opt.shake?G.shake*G.shake*.7:0;
+const s=opt.shake?G.shake*G.shake*.22:0;
 camera.position.set(camX+ox+rand(-s,s),camY+oy+rand(-s,s),z);
 camera.lookAt(lx,ly,lz);
 fovNow=lerp(fovNow,fov,1-Math.exp(-rdt*6));
@@ -1317,7 +1317,7 @@ if(location.search.includes('test'))window.__dr={sk,SKILLS,PETS,choices,takeSkil
 manual(v){manual=v},step(n,dt){for(let i=0;i<n;i++)update(dt||1/60)},draw:render,start,hurt,startFever,setCapture,makeShots,
 info(){return{bx,by,W,H,portrait,tier,capMode}},files(){return shotFiles.map(f=>f.data.length)}};
 </script>
-<style>#dpHook{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;padding:6vmin;box-sizing:border-box;text-align:center;word-break:keep-all;color:#fff;background:radial-gradient(ellipse at center,rgba(8,6,24,.45),rgba(8,6,24,.82));font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;transition:opacity .25s;touch-action:none;user-select:none;-webkit-user-select:none}#dpHook.off{opacity:0}#dpHook b{font-size:min(11vw,13vh);font-weight:900;line-height:1.1;text-shadow:0 .08em 0 #000;animation:dpPop .45s cubic-bezier(.2,1.7,.4,1) both}#dpHook strong{font-size:min(6vw,7vh);font-weight:900;line-height:1.3;color:#1a1030;background:#ffe14d;border-radius:.4em;padding:.25em .6em;transform:rotate(-2deg);animation:dpShake 1.1s ease-in-out .45s infinite}#dpHook small{font-size:max(12px,min(3.4vw,3.4vh));opacity:.75}@keyframes dpPop{from{transform:scale(1.5)}to{transform:scale(1)}}@keyframes dpShake{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}</style>
+<style>#dpHook{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;padding:6vmin;box-sizing:border-box;text-align:center;word-break:keep-all;color:#fff;background:radial-gradient(ellipse at center,rgba(8,6,24,.45),rgba(8,6,24,.82));font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;transition:opacity .25s;touch-action:none;user-select:none;-webkit-user-select:none}#dpHook.off{opacity:0}#dpHook b{font-size:min(11vw,13vh);font-weight:900;line-height:1.1;text-shadow:0 .08em 0 #000;animation:dpPop .45s cubic-bezier(.2,1.7,.4,1) both}#dpHook strong{font-size:min(6vw,7vh);font-weight:900;line-height:1.3;color:#1a1030;background:#ffe14d;border-radius:.4em;padding:.25em .6em;transform:rotate(-2deg)}#dpHook small{font-size:max(12px,min(3.4vw,3.4vh));opacity:.75}@keyframes dpPop{from{transform:scale(1.5)}to{transform:scale(1)}}@keyframes dpShake{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}</style>
 <div id="dpHook"><strong>구름 위, 어디까지 날 수 있어?</strong><b>드래곤 비행</b><small>탭하면 바로 시작</small></div>
 <script>
 (()=>{
