@@ -18,8 +18,10 @@ const rtOpt={type:THREE.HalfFloatType,depthBuffer:false};
 const rtMain=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4});
 const rtA=new THREE.WebGLRenderTarget(4,4,rtOpt),rtB=new THREE.WebGLRenderTarget(4,4,rtOpt),rtC=new THREE.WebGLRenderTarget(4,4,rtOpt),rtD=new THREE.WebGLRenderTarget(4,4,rtOpt);
 function pass(m,target){quad.material=m;renderer.setRenderTarget(target);renderer.render(post.scene,post.cam)}
+const gfx=GX.attach({renderer,camera,comp:compM,src:'t',uv:'u',ao:.7,aoRadius:.7,aoFar:60,aoColor:0x1a0806});
 function render(){
-renderer.setRenderTarget(rtMain);renderer.render(scene,camera);
+gfx.flare=.5*gfx.sun(ventDir.x,ventDir.y,ventDir.z,true);smoke.update(G.wt*1.6);gfx.before(rtMain);
+renderer.setRenderTarget(rtMain);renderer.render(scene,camera);gfx.after(rtMain);
 if(opt.bloom){
 brightM.uniforms.t.value=rtMain.texture;brightM.uniforms.px.value.set(1/rtMain.width,1/rtMain.height);pass(brightM,rtA);
 blurM.uniforms.t.value=rtA.texture;blurM.uniforms.d.value.set(1/rtA.width,0);pass(blurM,rtB);

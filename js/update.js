@@ -2,7 +2,7 @@
 function palette(){
 const a=PAL[G.palCur],k=G.state==='shot'?1:.04;
 skyU.top.value.lerp(a.top,k);skyU.mid.value.lerp(a.mid,k);skyU.hor.value.lerp(a.hor,k);skyU.night.value=lerp(skyU.night.value,a.night,k);
-cloudU.cl.value.lerp(a.cl,k);cloudU.cs.value.lerp(a.cs,k);cloudU.hor.value.copy(skyU.hor.value);scene.fog.color.copy(skyU.hor.value)}
+cloudU.cl.value.lerp(a.cl,k);skyU.cl.value.copy(cloudU.cl.value);gfx.sunColor.copy(cloudU.cl.value);cloudU.cs.value.lerp(a.cs,k);cloudU.hor.value.copy(skyU.hor.value);scene.fog.color.copy(skyU.hor.value)}
 
 function update(rdt){
 G.wt+=rdt;
