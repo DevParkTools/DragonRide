@@ -189,3 +189,4 @@ h1 .big i{font-size:19vh}h1 .small i{font-size:12.5vh}
 #sign{padding-top:14px}#sign p{margin-top:9px;font-size:14px;padding:3px 10px}
 #menuboard{gap:5px}#menuboard .btn{padding:6px 10px;font-size:15px}#menuboard .btn.main{font-size:19px}}
 html:not(.can-rotate) [data-rotate]{display:none}
+@media (orientation:landscape) and (max-height:350px){#title .box{gap:1vh}#sign p{display:none}#sign{zoom:.72}#menuboard #bVersus{position:static}#menuboard .btn{min-height:40px}}

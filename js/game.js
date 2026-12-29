@@ -35,7 +35,7 @@ else{burst(x,y,z,c.hue,16,15);G.shake=Math.max(G.shake,.22);G.hitstop=Math.max(G
 function hurt(){if(G.intro>0)return;
 if(G.auto||G.inv>0||G.giant>0||G.state!=='play'||G.clearT>0||G.t>0&&G.t<8)return;
 if(G.shield>0){G.shield--;G.inv=1.2;G.shake=.5;burst(G.x,G.y,0,0,24,16);tone(900,300,.3,.2);toast('🛡️ 솥뚜껑 방어');return}
-G.hurts++;G.hearts--;wave(G.x,G.y,0,0xff3060,6,.5);G.inv=1.4;G.combo=0;G.shake=1;G.flash=.45;G.hitstop=.09;G.sqv-=4;boom(.7,.45,1200);tone(220,60,.35,.3);if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(60);
+G.hurts++;G.hearts--;wave(G.x,G.y,0,0xff3060,6,.5);G.inv=1.4;G.combo=0;G.shake=1;G.flash=.45;G.hitstop=.09;G.sqv-=4;boom(.7,.45,1200);tone(220,60,.35,.3);if(opt.vib&&navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(60);
 if(G.hearts<=0){G.state='dead';G.dead=.55;G.slow=.6;G.firing=false;burst(G.x,G.y,0,3,30,18)}}
 
 function autoSteer(){
@@ -55,5 +55,5 @@ glow.emit(mx+rand(-.15,.15),my+rand(-.12,.12),mz,rand(-sp,sp)+G.vx*.6,rand(-sp,s
 function world(dt){
 const sp=G.speed,dz=sp*dt;G.dist+=dz;
 for(let i=0;i<isles.length;i++){const o=isles[i];o.z+=dz;if(o.z>60)placeIsle(o,i,o.z-224);o.g.position.set(o.x+Math.sign(o.x)*(G.state==='title'?14:Math.max(0,bx-7)),o.y+Math.sin(G.wt*.6+o.p)*.6,o.z)}
-for(let i=0;i<puffs.length;i++){const p=puffs[i].position;p.z+=dz;if(p.z>60)p.z-=240}
+movePuffs(dz);
 cloudU.off.value=(cloudU.off.value+dz)%4000}

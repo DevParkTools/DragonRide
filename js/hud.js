@@ -13,8 +13,7 @@ const g=Math.round(clamp(G.gauge,0,1)*100);if(hudCache.gauge!==g){hudCache.gauge
 const cool=G.dash>0;if(hudCache.cool!==cool){hudCache.cool=cool;$('bdash').classList.toggle('cool',cool)}
 const hint=!G.auto&&G.t<4.5;if(hudCache.hint!==hint){hudCache.hint=hint;$('hint').classList.toggle('hidden',!hint)}}
 
-const SCREENS=['title','slots','menu','pick','chest','pause','settings','result','gallery'];
-let settingsBack='title';
+const SCREENS=['title','slots','menu','pick','chest','pause','result','gallery'];
 function show(name){for(const s of SCREENS)$(s).classList.toggle('hidden',s!==name);
 const play=G.state==='play';$('hud').classList.toggle('hidden',!play);$('pad').classList.toggle('hidden',!play||G.auto);$('acts').classList.toggle('hidden',!play||G.auto);
 if(!play){document.body.classList.remove('cine','fever');hudCache.fv=false;$('cap').classList.remove('show');$('hint').classList.add('hidden');hudCache.cap=hudCache.hint=false}

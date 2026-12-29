@@ -33,15 +33,14 @@ let tier=0,W=1,H=1,portrait=false,capMode=0,camBase=11,fovBase=60,bx=9,by=4.6,no
 function resize(){
 if(noResize)return;
 const app=$('app'),vw=app.clientWidth||innerWidth,vh=app.clientHeight||innerHeight;
-let cw=vw,ch=vh,ratio=Math.min(devicePixelRatio||1,2)*[1,.8,.62][tier];
-ratio=Math.max(ratio,.75);
+let cw=vw,ch=vh,ratio=GFX.ratio(vw,vh);
 let pw,ph;
 if(capMode){const asp=capMode===1?1:9/16;if(vw/vh>asp){ch=vh;cw=vh*asp}else{cw=vw;ch=vw/asp}pw=1080;ph=capMode===1?1080:1920;ratio=1;renderer.setPixelRatio(1);renderer.setSize(pw,ph,false)}
 else{renderer.setPixelRatio(ratio);renderer.setSize(cw,ch,false);pw=Math.floor(cw*ratio);ph=Math.floor(ch*ratio)}
 canvas.style.width=cw+'px';canvas.style.height=ch+'px';canvas.style.left=(vw-cw)/2+'px';canvas.style.top=(vh-ch)/2+'px';
 W=pw;H=ph;sizeTargets(pw,ph);setView(cw/ch)}
 function sizeTargets(pw,ph){
-const s=tier===0?4:0;if(rtMain.samples!==s){rtMain.dispose();rtMain.samples=s}
+const s=[4,4,2][tier];if(rtMain.samples!==s){rtMain.dispose();rtMain.samples=s}
 rtMain.setSize(pw,ph);const qw=Math.max(2,pw>>2),qh=Math.max(2,ph>>2);rtA.setSize(qw,qh);rtB.setSize(qw,qh);rtC.setSize(Math.max(2,pw>>3),Math.max(2,ph>>3));rtD.setSize(Math.max(2,pw>>3),Math.max(2,ph>>3))}
 function setView(asp){
 camera.aspect=asp;portrait=asp<.85;

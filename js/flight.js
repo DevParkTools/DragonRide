@@ -13,7 +13,7 @@ poseDragon(dragon,G.flap,G.wt,G.firing);
 if(dt<=0)return;
 hi=(hi+1)%HN;const o=hi*5;hist[o]=dragon.g.position.x;hist[o+1]=dragon.g.position.y;hist[o+2]=dragon.g.rotation.z;hist[o+3]=G.flap;hist[o+4]=G.speed;
 const trail=(G.fever>0||G.boost>0)&&tier<2;
-for(let i=0;i<ghosts.length;i++){const d=ghosts[i];d.g.visible=trail;if(!trail)continue;const j=((hi-(i+1)*3+HN)%HN)*5;d.g.position.set(hist[j],hist[j+1],(i+1)*.55);d.g.rotation.set(0,0,hist[j+2]);d.g.scale.copy(dragon.g.scale);poseDragon(d,hist[j+3],G.wt,false)}
+for(let i=0;i<ghosts.length;i++){const d=ghosts[i];d.g.visible=trail;if(!trail)continue;const j=((hi-(i+1)*5+HN)%HN)*5;d.g.position.set(hist[j],hist[j+1],(i+1)*.95);d.g.rotation.set(0,0,hist[j+2]);d.g.scale.copy(dragon.g.scale);poseDragon(d,hist[j+3],G.wt,false)}
 ribbonUpdate(G.speed*dt*.55)}
 
 let camX=0,camY=0,fovNow=60;

@@ -14,7 +14,7 @@ const camera=new THREE.PerspectiveCamera(62,1,0.1,900);
 
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const opt=Object.assign({sound:true,bloom:true,shake:true,flash:true},load('dr_opt',{}));
+const opt=Object.assign({sound:true,bloom:true,shake:true,flash:true,vib:true},load('dr_opt',{}));
 const slots=load('dr_slots',[null,null,null]);
 
 const hemi=new THREE.HemisphereLight(0xfff0e0,0x7a4a38,2.1);

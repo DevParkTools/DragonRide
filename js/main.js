@@ -12,9 +12,8 @@ $('bauto').onclick=()=>start(true);
 $('bshots').onclick=makeShots;
 $('btcap').onclick=()=>{start(true);setCapture(1)};
 $('bcap').addEventListener('pointerup',e=>{e.preventDefault();capAt=performance.now();setCapture(1)});
-$('btset').onclick=()=>openSettings('title');
-$('bpset').onclick=()=>openSettings('pause');
-$('bsetok').onclick=()=>show(settingsBack);
+$('btset').onclick=openSettings;
+$('bpset').onclick=openSettings;
 $('bpause').addEventListener('pointerup',e=>{e.preventDefault();pause()});
 $('bresume').onclick=resume;
 $('bretry').onclick=()=>start(false);
@@ -29,7 +28,7 @@ addEventListener('resize',paginate);
 addEventListener('orientationchange',()=>setTimeout(resize,250));
 if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 
-let last=0,fpsT=0,fpsN=0,good=0,manual=false;
+let last=0,manual=false;
 function frame(now){
 requestAnimationFrame(frame);
 if(manual){last=now;return}
@@ -37,8 +36,8 @@ const raw=last?(now-last)/1000:1/60;last=now;
 const dt=Math.min(raw,1/20);
 if(G.state==='gallery')return;
 update(dt);render();
-if(G.state==='play'&&!capMode&&raw<.25){fpsT+=raw;fpsN++;if(fpsT>2){const fps=fpsN/fpsT;fpsT=0;fpsN=0;if(fps<50&&tier<2){tier++;good=0;resize()}else if(fps>58&&tier>0){if(++good>=5){tier--;good=0;resize()}}else good=0}}}
-applyLook(0,0);resize();goTitle();G.state='shot';palette();G.state='title';
+if(!capMode)GFX.tick(raw)}
+applyLook(0,0);GFX.bind(l=>{tier=Math.min(2,l);resize()});goTitle();G.state='shot';palette();G.state='title';
 if(rival){$('rival').textContent='옆 테이블 기록 '+rival+'점';$('rival').classList.remove('hidden')}requestAnimationFrame(frame);
 if(location.search.includes('test'))window.__dr={sk,SKILLS,PETS,choices,takeSkill,choose,openChest,openPets,openQuests,openRecords,openLogin,pet:()=>petOn,boss,things,st,STAGES,BOSSES,DRAGONS,KINDS,MISSIONS,prof:()=>prof,useSlot,play,openHub,openStages,openHangar,openHats,openUps,openMissions,openCodex,startBoss,spawnThing,setTheme,applyLook,G,crystals,rings,rockObs,glow,shards,opt,slots,input,camera,renderer,dragon,
 manual(v){manual=v},step(n,dt){for(let i=0;i<n;i++)update(dt||1/60)},draw:render,start,hurt,startFever,setCapture,makeShots,

@@ -56,7 +56,4 @@ function openUps(){openMenu('⬆️ 강화 · 🪙 '+Math.floor(prof.coins),open
 function openMissions(){openMenu('🏆 업적 '+prof.claimed.length+'/'+MISSIONS.length,openHub,box=>{const list=MISSIONS.filter(m=>prof.claimed.indexOf(m.id)<0).map(m=>({m,p:Math.min(1,statValue(m.k)/m.v)})).sort((a,b)=>b.p-a.p);
 for(const{m,p}of list)line(box,m.e,m.n+'  '+Math.floor(p*100)+'%',(p>=1?'받기 ':'')+'🪙 '+m.r,p>=1?'got':'',p>=1?()=>{prof.claimed.push(m.id);prof.coins+=m.r;tone(600,1800,.4,.18);persist();openMissions()}:null)})}
 function openCodex(){openMenu('📖 도감',openHub,box=>{box.appendChild(el('div','','🧯 방해꾼 '+prof.seen.length+'/12'));const g=el('div','grid');BOSSES.forEach((b,i)=>{const s=prof.seen.indexOf(i)>=0;tile(g,s?b.e:'❔',s?b.n:'???',s?'':'lock',()=>{})});box.appendChild(g);box.appendChild(el('div','','🍽️ 하늘의 메뉴 '+KINDS.length+'종'));for(const k of KINDS)line(box,k.e,k.n+' · '+k.d,'')})}
-const LABEL={sound:'🔊 소리',bloom:'✨ 블룸',shake:'📳 흔들림',flash:'⚡ 번쩍임'};
-function renderOpts(){for(const b of document.querySelectorAll('[data-opt]'))b.textContent=LABEL[b.dataset.opt]+'  '+(opt[b.dataset.opt]?'켜짐 ●':'꺼짐 ○')}
-for(const b of document.querySelectorAll('[data-opt]'))b.onclick=()=>{const k=b.dataset.opt;opt[k]=!opt[k];save('dr_opt',opt);renderOpts();audioInit();if(au)au.master.gain.value=opt.sound?.8:0};
-function openSettings(back){settingsBack=back;renderOpts();show('settings')}
+function openSettings(){DPSettings.open()}

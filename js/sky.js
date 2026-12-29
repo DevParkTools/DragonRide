@@ -38,6 +38,8 @@ const softCanvas=document.createElement('canvas');
 softCanvas.width=softCanvas.height=128;
 {const g=softCanvas.getContext('2d');for(let i=0;i<26;i++){const x=rand(34,94),y=rand(52,80),r=rand(14,32);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.5)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}}
 const softTex=new THREE.CanvasTexture(softCanvas);
-const puffMat=new THREE.SpriteMaterial({map:softTex,transparent:true,depthWrite:false,opacity:.4,color:0xcdbfb4});
-const puffs=[];
-for(let i=0;i<34;i++){const s=new THREE.Sprite(puffMat);const side=i%2?1:-1;s.position.set(side*rand(13,60),rand(-18,-11),-rand(0,220));const k=rand(12,30);s.scale.set(k,k*.6,1);scene.add(s);puffs.push(s)}
+const puffN=34,puffs=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:softTex,transparent:true,depthWrite:false,opacity:.4,color:0xcdbfb4}),puffN),puffPos=[],puffM=new THREE.Matrix4(),puffS=new THREE.Vector3();
+puffs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);puffs.frustumCulled=false;scene.add(puffs);
+for(let i=0;i<puffN;i++){const side=i%2?1:-1;puffPos.push({p:new THREE.Vector3(side*rand(13,60),rand(-18,-11),-rand(0,220)),k:rand(12,30)})}
+puffPos.sort((a,b)=>a.p.z-b.p.z);
+function movePuffs(dz){for(let i=0;i<puffN;i++){const o=puffPos[i];o.p.z+=dz;if(o.p.z>60)o.p.z-=240;puffS.set(o.k,o.k*.6,1);puffs.setMatrixAt(i,puffM.compose(o.p,camera.quaternion,puffS))}puffs.instanceMatrix.needsUpdate=true}

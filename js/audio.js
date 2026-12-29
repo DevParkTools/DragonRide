@@ -9,8 +9,8 @@ const comp=actx.createDynamicsCompressor();master.connect(comp);comp.connect(act
 const voice=(type,dest)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;g.gain.value=0;o.connect(g);g.connect(dest||master);o.start();return{o,g}};
 const buf=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;
 const noise=(type,f,q)=>{const s=actx.createBufferSource(),fl=actx.createBiquadFilter(),g=actx.createGain();s.buffer=buf;s.loop=true;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.value=0;s.connect(fl);fl.connect(g);g.connect(master);s.start();return{f:fl,g}};
-const music=actx.createGain();music.gain.value=.55;music.connect(master);
-au={master,sfx:[],si:0,fire:noise('bandpass',520,.7),boom:noise('lowpass',900,.5),wind:noise('highpass',2600,.4),
+const music=actx.createGain();music.gain.value=.55*CTRL.bgm;music.connect(master);
+au={master,mg:music,sfx:[],si:0,fire:noise('bandpass',520,.7),boom:noise('lowpass',900,.5),wind:noise('highpass',2600,.4),
 pad:[voice('sawtooth',music),voice('sawtooth',music),voice('triangle',music)],bass:voice('triangle',music),arp:voice('square',music),kick:voice('sine',music),next:0,step:0};
 for(let i=0;i<10;i++)au.sfx.push(voice(i%2?'triangle':'sine'));
 }
@@ -21,8 +21,8 @@ const hz=n=>440*Math.pow(2,(n-69)/12);
 function note(v,f,t,dur,vol){v.o.frequency.setValueAtTime(f,t);v.g.gain.setValueAtTime(.0001,t);v.g.gain.linearRampToValueAtTime(vol,t+.015);v.g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
 function music(){
 if(!au)return;const live=opt.sound&&G.state==='play';const now=actx.currentTime;
-au.fire.g.gain.setTargetAtTime(live&&G.firing?(G.fever>0?.34:.2):0,now,.05);
-au.wind.g.gain.setTargetAtTime(live?(G.boost>0?.09:.025):0,now,.2);
+au.fire.g.gain.setTargetAtTime(live&&G.firing?(G.fever>0?.34:.2)*CTRL.sfx:0,now,.05);
+au.wind.g.gain.setTargetAtTime(live?(G.boost>0?.09:.025)*CTRL.sfx:0,now,.2);
 if(!opt.sound||actx.state!=='running')return;
 const spb=G.fever>0?.107:.134;
 if(au.next<now)au.next=now+.02;

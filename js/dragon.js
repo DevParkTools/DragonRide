@@ -55,7 +55,7 @@ d.tie.rotation.x=Math.sin(t*14)*.22}
 const dragon=makeDragon();
 scene.add(dragon.g);
 const ghosts=[];
-for(let i=0;i<4;i++){const d=makeDragon(basicAdd([0xffb04a,0xff7a2a,0xff5a1f,0xffd257][i],.022-i*.004));d.g.visible=false;scene.add(d.g);ghosts.push(d)}
+for(let i=0;i<2;i++){const d=makeDragon(basicAdd([0xffb04a,0xff5a1f][i],.034-i*.012));d.g.visible=false;scene.add(d.g);ghosts.push(d)}
 const HN=64,hist=new Float32Array(HN*5);let hi=0;
 
 const RN=28;
