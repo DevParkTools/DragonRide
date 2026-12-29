@@ -22,12 +22,12 @@ if(camOv){camera.position.set(camOv[0],camOv[1],camOv[2]);camera.lookAt(camOv[3]
 if(G.state==='title'){if(portrait){camera.position.set(-4.4,1.6,-10.4);camera.lookAt(-.25,.75,-2.6);fovNow=52}else{camera.position.set(-5.2,1.5,-10);camera.lookAt(1.9,.3,-1.6);fovNow=48}if(camera.fov!==fovNow){camera.fov=fovNow;camera.updateProjectionMatrix()}sky.position.copy(camera.position);return}
 const k=1-Math.exp(-rdt*7),title=G.state==='title'||G.state==='slots'||G.state==='menu';
 camX=lerp(camX,G.x*(portrait?.72:.55),k);camY=lerp(camY,G.y*.6,k);
-let z=camBase,fov=fovBase+(G.boost>0?7:0)+(G.fever>0?9:0)-G.zoom*12,ox=0,oy=portrait?5.2:4.3;
+let z=camBase,fov=fovBase-G.zoom*3,ox=0,oy=portrait?5.2:4.3;
 if(G.auto&&G.state==='play'){const p=(G.t%14);if(p>9.5&&p<12.5){ox=Math.sin((p-9.5)/3*Math.PI)*7;oy=2}else if(p<1.4){z-=(1.4-p)*2.5}}
 let lx=camX*.9,ly=camY+(title?(portrait?7.2:7):.6),lz=title?-6:-13;
 if(G.intro>0&&G.state==='play'){const e=Math.min(1,Math.min(G.intro,1.7-G.intro)*3);lx=lerp(lx,boss.x,e);ly=lerp(ly,boss.y,e);lz=lerp(lz,boss.z,e);fov-=e*16}
 if(title){ox=Math.sin(G.wt*.25)*4;oy=3.4;z=camBase*.95}
-const s=opt.shake?G.shake*G.shake*.22:0;
+const s=opt.shake?G.shake*G.shake*.09:0;
 camera.position.set(camX+ox+rand(-s,s),camY+oy+rand(-s,s),z);
 camera.lookAt(lx,ly,lz);
 fovNow=lerp(fovNow,fov,1-Math.exp(-rdt*6));

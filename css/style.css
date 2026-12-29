@@ -176,7 +176,7 @@ h2{color:#fff6e2}
 #banner{color:#fff;background:#d2281c;border-block:5px solid #fff6e2}
 #rtype{color:#ffd257}
 #fx{box-shadow:inset 0 0 60px 18px #ff5a1f}
-body.fever #fx{animation:flick .28s ease-in-out infinite}
+body.fever #fx{animation:none}
 @keyframes flick{50%{opacity:.45}}
 .row span{color:#fff6e2}
 #shots img{border-radius:3px;border:2px solid #fffdf6}

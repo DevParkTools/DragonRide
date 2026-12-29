@@ -17,7 +17,6 @@ const speedLines=new THREE.LineSegments(slGeo,slMat);speedLines.frustumCulled=fa
 function fxUpdate(dt){serveUpdate(dt);
 for(let i=0;i<WAVES.length;i++){const w=WAVES[i];if(!w.m.visible)continue;w.t+=dt;const k=w.t/w.dur;if(k>=1){w.m.visible=false;continue}w.m.scale.setScalar(.2+w.size*(1-(1-k)*(1-k)));w.m.material.opacity=(1-k)*.18}
 for(let i=0;i<pops.length;i++){const p=pops[i];if(!p.s.visible)continue;p.t+=dt;if(p.t>.9){p.s.visible=false;continue}const e=p.t<.18?p.t/.18*1.35:p.t<.3?1.35-(p.t-.18)*2.9:1;p.s.position.y=p.y+p.t*2.2;p.s.scale.set(3.6*p.k*e,.9*p.k*e,1)}
-const fast=G.state==='play'&&(G.boost>0||G.fever>0||G.intro>0);slMat.opacity=lerp(slMat.opacity,fast?.08:0,.1);speedLines.visible=slMat.opacity>.02;
-if(speedLines.visible){for(let i=0;i<SL;i++){const o=i*6,dz=G.speed*dt*2.4;slPos[o+2]+=dz;slPos[o+5]+=dz;if(slPos[o+5]>8){slPos[o+2]-=68;slPos[o+5]-=68}}slGeo.attributes.position.needsUpdate=true}
+speedLines.visible=false;
 if(G.fireworks>0){G.fireworks-=dt;G.fwT-=dt;if(G.fwT<=0){G.fwT=.16;const x=rand(-12,12),y=rand(1,10),z=rand(-32,-16),h=(Math.random()*4)|0;burst(x,y,z,h,24,18);wave(x,y,z,0xffffff,5,.5);tone(rand(400,900),rand(1200,2400),.2,.08)}}
 if(G.deathFx>0){G.deathFx-=dt;G.dfT-=dt;if(G.dfT<=0){G.dfT=.11;const x=G.bx+rand(-5,5),y=G.by+rand(-4,4),z=G.bz+rand(-3,3);burst(x,y,z,(Math.random()*4)|0,26,24);wave(x,y,z,0xffd060,6,.45);G.shake=Math.max(G.shake,.6);boom(.5,.35,2400)}}}

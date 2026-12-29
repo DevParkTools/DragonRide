@@ -24,7 +24,7 @@ const px=G.x,py=G.y,k=1-Math.exp(-dt*9);G.x=lerp(G.x,G.tx,k);G.y=lerp(G.y,G.ty,k
 if(dt>0){G.vx=lerp(G.vx,(G.x-px)/dt,.25);G.vy=lerp(G.vy,(G.y-py)/dt,.25)}
 G.firing=G.auto||G.t<1.6||input.fireBtn||input.touchFire||input.mouseFire||!!keys.Space||G.fever>0;
 const target=(38+Math.min(18,G.t*.22))*(G.fever>0?1.75:G.boost>0?1.5:1);G.speed=lerp(G.speed,target,1-Math.exp(-dt*5));
-G.blur=lerp(G.blur,G.fever>0?.8:G.boost>0?1:0,.12);
+
 world(dt);addScoreTick(dt);stageFlow(dt);stat('dist',G.speed*dt);
 G.next-=G.speed*dt;if(G.next<=0){spawnWave();G.next+=G.fever>0?28:G.mode==='party'?30:34}
 if(G.firing)emitFire(dt);

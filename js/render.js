@@ -28,7 +28,7 @@ blurM.uniforms.t.value=rtA.texture;blurM.uniforms.d.value.set(1/rtA.width,0);pas
 blurM.uniforms.t.value=rtB.texture;blurM.uniforms.d.value.set(0,1/rtA.height);pass(blurM,rtA);
 if(tier<2){blurM.uniforms.t.value=rtA.texture;blurM.uniforms.d.value.set(2/rtA.width,0);pass(blurM,rtC);
 blurM.uniforms.t.value=rtC.texture;blurM.uniforms.d.value.set(0,2/rtC.height);pass(blurM,rtD)}}
-const u=compM.uniforms;u.t.value=rtMain.texture;u.a.value=rtA.texture;u.b.value=tier<2?rtD.texture:rtA.texture;u.bloom.value=opt.bloom?(G.fever>0||G.intro>0||G.deathFx>0||G.clearT>0?.22:.34):0;u.flash.value=opt.flash?G.flash*.22:0;u.blur.value=G.boost>0||G.fever>0?Math.min(1,G.blur)*.35:0;
+const u=compM.uniforms;u.t.value=rtMain.texture;u.a.value=rtA.texture;u.b.value=tier<2?rtD.texture:rtA.texture;u.bloom.value=opt.bloom?(G.fever>0||G.intro>0||G.deathFx>0||G.clearT>0?.22:.34):0;u.flash.value=opt.flash?G.flash*.12:0;
 pass(compM,null)}
 
 let tier=0,W=1,H=1,portrait=false,capMode=0,camBase=11,fovBase=60,bx=9,by=4.6,noResize=false;
