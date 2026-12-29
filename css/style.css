@@ -188,3 +188,4 @@ body.fever #fx{animation:flick .28s ease-in-out infinite}
 h1 .big i{font-size:19vh}h1 .small i{font-size:12.5vh}
 #sign{padding-top:14px}#sign p{margin-top:9px;font-size:14px;padding:3px 10px}
 #menuboard{gap:5px}#menuboard .btn{padding:6px 10px;font-size:15px}#menuboard .btn.main{font-size:19px}}
+html:not(.can-rotate) [data-rotate]{display:none}

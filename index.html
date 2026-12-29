@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#17110f">
 <title>용사장 직화구이</title>
+<script src="js/rotate.js"></script>
 <meta property="og:title" content="용사장 직화구이">
 <meta property="og:description" content="고깃집을 차린 용이 하늘을 날며 고기를 직접 굽습니다">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%A5%A9%3C/text%3E%3C/svg%3E">
@@ -34,7 +35,7 @@
 <div id="menuboard"><button class="btn main" id="bstart">영업 시작</button>
 <button class="btn" id="bVersus">옆 가게와 1:1 매출 대결</button>
 <div class="row"><button class="btn" id="bauto">구경하기</button><button class="btn" id="bshots">사진 8장</button></div>
-<div class="row"><button class="btn" id="btcap">촬영 모드</button><button class="btn" id="btset">설정</button></div></div>
+<div class="row"><button class="btn" id="btcap">촬영 모드</button><button class="btn" id="btset">설정</button><button class="btn" data-rotate>화면 회전</button></div></div>
 </div></div>
 <div class="screen dim hidden" id="slots"><div class="box"><h2>단골 장부</h2><div id="slotlist" class="side"></div><button class="btn" data-go="title">← 뒤로</button></div></div>
 <div class="screen dim hidden" id="menu"><div class="box"><h2 id="mtitle"></h2><div id="mbody" class="side"></div><div class="row hidden" id="pager"><button class="btn" id="bprev">◀</button><span id="pnum"></span><button class="btn" id="bnextp">▶</button></div><button class="btn" id="mback">← 뒤로</button></div></div>
@@ -47,6 +48,7 @@
 <button class="btn" data-go="title">🏠 처음으로</button>
 </div></div>
 <div class="screen dim hidden" id="settings"><div class="box"><h2>⚙️ 설정</h2>
+<button class="btn" data-rotate>🔄 화면 회전</button>
 <button class="btn" data-opt="sound"></button>
 <button class="btn" data-opt="bloom"></button>
 <button class="btn" data-opt="shake"></button>
@@ -96,6 +98,7 @@
 <script defer src="js/capture.js"></script>
 <script defer src="js/input.js"></script>
 <script defer src="js/menu.js"></script>
+<script defer src="js/rotate-button.js"></script>
 <script defer src="js/versus-common.js"></script>
 <script defer src="js/versus.js"></script>
 <script defer src="js/main.js"></script>
